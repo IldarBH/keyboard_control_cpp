@@ -3,6 +3,21 @@
 #include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <trajectory_msgs/msg/joint_trajectory_point.hpp>
 
+inline std::ostream& operator<<(std::ostream& os, const KeyBinding& binding)
+{
+    os << "Key: '" << binding.key << "', Name: '" << binding.name << "', Type: " << static_cast<int>(binding.type);
+    return os;
+}
+
+inline std::ostream& operator<<(std::ostream& os, const BindingMap& bindings)
+{
+    for (const auto& [_, binding] : bindings) {
+        os << "\n\t" << binding;
+    }
+    os << "\n";
+    return os;
+}
+
 KeyboardControlNode::KeyboardControlNode(
     const std::string& node_name,
     const std::chrono::milliseconds& update_rate)
@@ -16,12 +31,15 @@ KeyboardControlNode::KeyboardControlNode(
                 publishers_[action.topic_name] = this->create_publisher<std_msgs::msg::Float64>(action.topic_name, 10);
                 current_values_[action.topic_name] = 0.0f;
                 RCLCPP_INFO(this->get_logger(), "Created publisher for topic '%s'", action.topic_name.c_str());
+            } else {
+                RCLCPP_WARN(this->get_logger(), "Publisher for topic '%s' already exists", action.topic_name.c_str());
             }
         }
     }
     ts_guard_ = std::make_unique<TerminalSettingsGuard>();
     timer_ = this->create_wall_timer(update_rate, std::bind(&KeyboardControlNode::update_, this));
     RCLCPP_INFO(this->get_logger(), "Keyboard Control Started.");
+    RCLCPP_INFO_STREAM(this->get_logger(), "Bindings:" << bindings_);
 }
 
 KeyboardControlNode::~KeyboardControlNode()

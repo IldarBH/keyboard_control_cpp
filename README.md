@@ -15,5 +15,5 @@ ros2 run keyboard_control keyboard_control_node --ros-args -p config:=<path_to_c
 
 Example with diff drive config and debug logging:
 ```
-ros2 run keyboard_control keyboard_control_node --ros-args -p config:=src/keyboard_control/config/diff_drive_bindings.yaml --log-level debug
+ros2 run keyboard_control keyboard_control_node --ros-args -p config:=src/keyboard_control/bindings/diff_drive_simple.yaml --log-level debug
 ```

@@ -29,7 +29,7 @@ install(TARGETS ${PROJECT_NAME}_node
 )
 
 install(DIRECTORY
-  config
+  bindings
   launch
   DESTINATION share/${PROJECT_NAME}
 )
